@@ -1,0 +1,4 @@
+coldstart:
+  min_history_slots: 30      # 90 중 (history 부족 판단)
+  min_today_minutes: 10      # ★ v1.3.4: 60 중 (today center 결측 판단)
+  action: suppress_routine   # 'suppress_routine' | 'population_baseline'

@@ -1,0 +1,17 @@
+# Copy this file to `wrangler.toml` and fill in your own Cloudflare resource IDs.
+# Secrets (EDGE_KEY, APP_KEY, etc.) must be set via `wrangler secret put`.
+
+name = "careguardian-relay"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "careguardian"
+database_id = "<YOUR_D1_DATABASE_ID>"
+
+# Jetson Main Server via Cloudflare Tunnel + Workers VPC
+[[vpc_services]]
+binding = "JETSON"
+service_id = "<YOUR_CLOUDFLARE_VPC_SERVICE_ID>"
+remote = true

@@ -1,0 +1,56 @@
+# 사용법: cp .env.example .env  →  .env 값 채우기  →  docker compose up -d --build
+# 비밀번호·키는 모두 .env 한 곳에서만 읽는다.
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: routineguard-db
+    restart: always
+    environment:
+      POSTGRES_USER: routineguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env 에 POSTGRES_PASSWORD 를 설정하세요}
+      POSTGRES_DB: routineguard_db
+    ports:
+      - "127.0.0.1:5432:5432"          # DB 는 외부에 열지 않는다
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro   # 첫 기동 때 자동 적용
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U routineguard -d routineguard_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    container_name: routineguard-api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://routineguard:${POSTGRES_PASSWORD}@db:5432/routineguard_db
+      EDGE_KEY: ${EDGE_KEY:?.env 에 EDGE_KEY 를 설정하세요}
+      APP_KEY: ${APP_KEY:?.env 에 APP_KEY 를 설정하세요}
+      GOOGLE_WEB_CLIENT_ID: ${GOOGLE_WEB_CLIENT_ID:-}
+      CAREGIVERS: ${CAREGIVERS:-}
+      SESSION_DAYS: ${SESSION_DAYS:-30}
+      SIGNUP_OPEN: ${SIGNUP_OPEN:-1}
+    ports:
+      # 기본은 이 기기에서만 접속 가능. 외부 공개는 HTTPS 리버스 프록시 뒤에서 한다.
+      - "127.0.0.1:8000:8000"
+
+  # 앱(휴대폰)이 도메인·포트 개방 없이 이 서버에 닿는 길.
+  # Cloudflare Worker → Workers VPC → 이 터널 → 127.0.0.1:8000 (바깥으로 나가는 연결만 쓴다)
+  # 터널이 필요한 기기에서만: docker compose --profile tunnel up -d
+  tunnel:
+    image: cloudflare/cloudflared:2026.9.1
+    container_name: routineguard-tunnel
+    profiles: ["tunnel"]
+    restart: always
+    network_mode: host                  # 터널 안에서 127.0.0.1:8000 이 곧 api
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?.env 에 TUNNEL_TOKEN 을 설정하세요}
+
+volumes:
+  pgdata:

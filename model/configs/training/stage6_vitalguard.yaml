@@ -1,0 +1,15 @@
+stage: 6
+target: vitalguard
+data: ppgdalia+wesad+mhealth
+batch_size: 256
+epochs: 60
+optimizer: {name: adamw, lr: 2.0e-4, weight_decay: 0.01}
+scheduler: {name: cosine, warmup_steps: 1500}
+losses:
+  hr_residual_mse: 1.0
+  hr_trend_bce: 0.5
+  hr_context_bce: 0.5
+amp: bf16
+gating:
+  wear_ratio_min: 0.5
+  hr_missing_max: 0.3

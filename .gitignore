@@ -1,0 +1,56 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+keys.txt
+.relay_key
+.dev.vars
+relay-worker/wrangler.toml
+android-app/local.properties
+google-services.json
+client_secret*.json
+
+# Python / ML
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.benchmarks/
+
+# Data, Checkpoints & Local DB
+data/
+outputs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# Android / Gradle / IDE
+android-app/.gradle/
+android-app/.idea/
+android-app/build/
+android-app/app/build/
+android-app/captures/
+*.iml
+.DS_Store
+.vscode/
+.idea/
+.wrangler/
+node_modules/

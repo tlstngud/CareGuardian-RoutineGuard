@@ -1,0 +1,12 @@
+stage: 4
+target: history_encoder
+also_train: query_refiner
+data: arwise_slot_embeddings
+batch_size: 4
+epochs: 35
+optimizer: {name: adamw, lr: 1.5e-4, weight_decay: 0.01}
+scheduler: {name: cosine, warmup_steps: 3000}
+losses:
+  day_order: 1.0
+  neighbor_slot_alignment: 0.5
+amp: bf16

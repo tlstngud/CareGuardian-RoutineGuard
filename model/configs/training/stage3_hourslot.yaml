@@ -1,0 +1,11 @@
+stage: 3
+target: hourslot_encoder
+data: arwise_minute_embeddings
+batch_size: 4
+epochs: 30
+optimizer: {name: adamw, lr: 2.0e-4, weight_decay: 0.01}
+scheduler: {name: cosine, warmup_steps: 2000}
+losses:
+  slot_context: 1.0
+  cross_day_contrastive: 0.3
+amp: bf16

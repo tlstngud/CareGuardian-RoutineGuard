@@ -1,0 +1,8 @@
+.env
+venv/
+__pycache__/
+*.pyc
+jetson_edge.db
+jetson_edge.db-*
+cache/
+logs/

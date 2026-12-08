@@ -1,0 +1,17 @@
+stage: 5
+target: full_model
+data: arwise_replay_synthetic
+batch_size: 2
+epochs: 100
+optimizer: {name: adamw, lr: 1.0e-4, weight_decay: 0.01}
+scheduler: {name: cosine, warmup_steps: 3000}
+anomaly_ratio: 0.5
+hard_negative_ratio: 0.12
+losses:
+  anomaly_bce: 1.0
+  reason_multi_bce: 1.0
+  confidence_mse: 0.3
+  # idx: 0=walk_missing 1=prolonged_inactivity 2=routine_time_shift 3=activity_drop
+  reason_class_weights: [1.0, 1.0, 1.0, 3.0]
+amp: bf16
+patience: 10

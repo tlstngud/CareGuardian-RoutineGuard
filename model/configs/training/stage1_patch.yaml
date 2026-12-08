@@ -1,0 +1,9 @@
+stage: 1
+target: patch_encoder
+data: capture24
+batch_size: 256
+epochs: 15
+optimizer: {name: adamw, lr: 3.0e-4, weight_decay: 0.01}
+scheduler: {name: cosine, warmup_steps: 1000}
+loss: reconstruction_mse
+amp: bf16

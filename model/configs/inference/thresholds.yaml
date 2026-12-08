@@ -1,0 +1,18 @@
+# Inference thresholds for the per-slot alert generator (Spec §11.7).
+#
+# Consumed by `src/inference/alert_generator.py` via EdgePipeline.threshold_config.
+# Defaults in `alert_generator.py` (_DEFAULT_SEVERITY_RULES / _DEFAULT_REASON_THRESHOLD)
+# mirror the values below — keep both in sync.
+#
+# severity_rules : tiered anomaly / hr_context gating for slot severity labels.
+#   combine: AND  -> all listed signals must exceed their thresholds
+#   combine: OR   -> any listed signal exceeding its threshold is sufficient
+#   (single-signal tiers omit `combine`.)
+# confidence_min : probability cutoff for emitting a reason/aux tag.
+
+confidence_min: 0.40
+
+severity_rules:
+  high:   {anomaly: 0.7, hr_context: 0.6, combine: AND}
+  medium: {anomaly: 0.7, combine: OR}
+  low:    {anomaly: 0.5}

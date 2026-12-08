@@ -1,0 +1,7 @@
+boundary:
+  today_neighbor:
+    # ★ Only 'mask' is implemented today: the boundary slot's invalid neighbor
+    # (h-1 when h=0, h+1 when h=23) is zero-filled with mask=0. Spec §11.3.
+    # A future 'skip' policy would drop the boundary slot from inference;
+    # not currently wired.
+    policy: mask

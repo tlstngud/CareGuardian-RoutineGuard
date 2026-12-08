@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sisa-routineguard"
+version = "1.3.9"
+description = "SISA-RoutineGuard: 4-tier hierarchical routine anomaly detection for elderly monitoring"
+requires-python = ">=3.10,<3.13"
+# ★ 5th-pass: trimmed to actually-imported deps. Previously declared 21 deps
+# but only 8 were imported; einops/hydra-core/tensorboard/actipy referenced
+# features that don't exist in the code. Extras group below covers optional
+# tooling without forcing install bloat.
+dependencies = [
+    "torch>=2.3,<2.9",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "pyyaml>=6.0",
+    "onnxruntime>=1.16",
+]
+
+[project.optional-dependencies]
+# Streamlit-driven caregiver dashboard.
+ui = ["streamlit>=1.28"]
+# Anything needed only to export the Phone ONNX runtime check.
+onnx = ["onnx>=1.15", "onnxruntime>=1.16"]
+# Plotting / notebooks (analysis only).
+viz = ["matplotlib>=3.8", "seaborn>=0.13"]
+# Dev tooling.
+dev = ["pytest>=7.4", "pytest-benchmark>=4.0", "ruff>=0.1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
